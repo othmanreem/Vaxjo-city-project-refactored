@@ -73,23 +73,49 @@ Open the local URL displayed in the terminal. Alternatively, if your `package.js
 ```text
 Vaxjo-city-project-refactored/
 ├── app/
-│   ├── config/       # API configuration and data paths
-│   ├── layers/       # Geographic visualization layers
-│   ├── services/     # Data loading and routing requests
-│   ├── ui/           # Analysis panels and building tooltips
-│   ├── utils/        # Shared geometry helpers
-│   └── app.js        # Explorer controls and map state
+│   ├── app.js                           # Explorer controls and map state
+│   ├── config/
+│   │   ├── api.js                       # Basemap API configuration
+│   │   └── dataPaths.js                 # Public dataset URLs
+│   ├── layers/
+│   │   ├── analysisLayers.js            # Scores, routes, and distance scatterplots
+│   │   ├── baseLayers.js                # Basemap and building labels
+│   │   ├── buildingLayer.js             # Shared 3D building layer
+│   │   ├── infrastructureLayers.js      # Schools, hospitals, and homes
+│   │   └── roadLayer.js                 # Road network
+│   ├── services/
+│   │   ├── accessibilityService.js      # Nearest school and hospital lookup
+│   │   ├── dataService.js               # Cached JSON loading
+│   │   ├── routingService.js            # OpenRouteService requests
+│   │   └── simulationService.js         # Simulated building distances
+│   ├── ui/
+│   │   ├── analysisPanel.js             # Legends, metrics, and distance summaries
+│   │   └── buildingTooltip.js           # Building details on the map
+│   └── utils/
+│       └── geometry.js                  # Shared GeoJSON and polygon helpers
 ├── public/
-│   └── data/         # Geographic datasets and precomputed scores
-├── scripts/          # Data-processing scripts
-├── styles/           # Application styles
-├── index.html        # Main visualization interface
-├── welcome.html
-├── about.html
-├── info.html
-├── .env              # Local environment configuration
+│   └── data/
+│       ├── buildings/
+│       │   ├── polygon.geojson          # Simulated building template
+│       │   └── updated_houses.geojson   # Building footprints and attributes
+│       ├── roads/
+│       │   └── roads2.geojson           # Road network geometry
+│       └── scores/
+│           └── output.json              # Precomputed service distances
+├── scripts/
+│   ├── app.cjs                          # Sample coordinate conversion
+│   └── distance_matrix.js               # Offline hospital distance generation
+├── styles/
+│   └── styles.css                       # Shared application styles
+├── index.html                           # Interactive map explorer
+├── welcome.html                         # Overview page
+├── about.html                           # About page
+├── info.html                            # Research page
+├── .env                                 # Local environment configuration (gitignored)
+├── .gitignore
 ├── package.json
-├── vite.config.js
+├── package-lock.json
+├── vite.config.js                       # Build entry points and routing proxy
 └── README.md
 ```
 
