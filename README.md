@@ -76,11 +76,11 @@ Vaxjo-city-project-refactored/
 │   ├── config/       # API configuration and data paths
 │   ├── layers/       # Geographic visualization layers
 │   ├── services/     # Data loading and routing requests
-│   ├── utils/        # Distance and accessibility calculations
-│   └── app.js        # Main application
+│   ├── ui/           # Analysis panels and building tooltips
+│   ├── utils/        # Shared geometry helpers
+│   └── app.js        # Explorer controls and map state
 ├── public/
-│   ├── data/         # Geographic datasets
-│   └── assets/       # Static assets
+│   └── data/         # Geographic datasets and precomputed scores
 ├── scripts/          # Data-processing scripts
 ├── styles/           # Application styles
 ├── index.html        # Main visualization interface
@@ -93,8 +93,19 @@ Vaxjo-city-project-refactored/
 └── README.md
 ```
 
-## Troubleshooting
+## Offline data tools
 
+The explorer reads the checked-in datasets under `public/data/`. The optional
+`npm run watch -- /path/to/buildings.geojson` command calculates hospital
+distances for an input dataset using `ORS_API_KEY`. It posts each completed
+batch to a separate save service at `http://localhost:3001/save`. Running the
+command without an input path expects the original building-heights dataset,
+which is separate from the checked-in data.
+
+Run `node scripts/app.cjs` to convert the sample Web Mercator coordinates to
+longitude and latitude.
+
+## Troubleshooting
 
 **Port already in use:** Run `npm run dev -- --port 3001`.
 

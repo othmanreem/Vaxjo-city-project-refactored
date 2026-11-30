@@ -154,9 +154,7 @@
             Click the map to fill the location, then adjust its dimensions.
           </p>
           <form id="formId">
-            <div id="loading" style="display: none" class="loading">
-              Calculating accessibility…
-            </div>
+            <div id="loading" class="loading" role="status" hidden></div>
             <div id="building" class="small-note">
               Select a location on the base map.
             </div>
@@ -174,7 +172,7 @@
                   step="any"
                   required /></label
               ><label
-                >Diameter (m)<input
+                >Radius (m)<input
                   id="radius"
                   type="number"
                   min="1"
@@ -203,6 +201,12 @@
             <div id="indexes" class="metric-list">
               <div id="fairness"></div>
               <div id="discrimination"></div>
+              <div id="distance-method-status"></div>
+              <div id="distance-legend" hidden>
+                <span>Nearest</span>
+                <span class="distance-gradient"></span>
+                <span>Farthest</span>
+              </div>
             </div>
           </form>
         </details>
@@ -240,9 +244,8 @@
           <span>◎ Växjö, Kronoberg County</span
           ><span>Scroll to zoom · Drag to pan · Click to explore</span>
         </div>
-        <div id="info-elem" class="insight-panel">
+        <div id="info-elem" class="insight-panel" hidden>
           <h3>Building insights</h3>
-          <div id="instructions"></div>
           <div id="legendDiv"></div>
           <div id="school-distance-output"></div>
           <div id="hospital-distance-output"></div>
